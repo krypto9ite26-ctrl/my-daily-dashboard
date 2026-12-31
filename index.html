@@ -80,7 +80,7 @@ body.comfortable{font-size:16px}body.comfortable .appcard{min-height:152px;paddi
 .syncstatus{border:1px solid #2a3850;background:#121c2e;border-radius:15px;padding:13px;margin:12px 0;line-height:1.5}
 .syncstatus.ok{border-color:#2a9d8f}.syncstatus.err{border-color:#ef3340}.syncstatus.busy{border-color:#ffb703}
 .setupsteps{line-height:1.65;color:#dbe6f5;padding-left:22px}.setupsteps b{color:#fff}
-</style></head><body>
+</style><script src="https://accounts.google.com/gsi/client" async defer></script></head><body>
 <aside id="sidebar"><div class="side-logo">My Daily<br>Dashboard</div><div class="side-sub" id="sideDate"></div>
 <div class="side-label">MENU</div>
 <button class="navitem active" data-nav="home">🏠 Home</button>
@@ -96,7 +96,7 @@ body.comfortable{font-size:16px}body.comfortable .appcard{min-height:152px;paddi
 <button class="navitem" data-panel="addlink">＋ Add Link</button>
 <button class="navitem" id="sideAsk">🤖 Ask AI</button>
 <div class="side-label">DATA</div>
-<button class="navitem" data-panel="drivesync">☁️ Drive Sync (Vercel)</button>
+<button class="navitem" data-panel="drivesync">☁️ Drive Connect</button>
 <a class="navitem" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1AQX0rgJoWJZGR5bR_uaLVNJDdc2qxCpV52eSCLyIbz0/edit?usp=drivesdk">📊 Drive Database</a>
 <button class="navitem" data-panel="menu">💾 Backup &amp; Reset</button>
 </aside><div id="sideBackdrop"></div>
@@ -277,30 +277,27 @@ accounts(){openSheet('Accounts Hub',`<div class="chips" style="margin-bottom:14p
 addlink(){openSheet('Add Link',`<form id="addLinkForm"><input type="text" id="linkName" placeholder="Name" required><input type="text" id="linkUrl" placeholder="Website link" required><select id="linkCat" style="flex:0 0 135px"><option value="custom">Custom</option><option value="chat">Chat</option><option value="research">Research</option><option value="notes">Notes</option></select><button class="btn red">Add Link</button></form>`);
 $('addLinkForm').onsubmit=e=>{e.preventDefault();state.customLinks.unshift({id:uid(),name:$('linkName').value.trim(),url:normUrl($('linkUrl').value.trim()),cat:$('linkCat').value});save();closeSheet();renderHome();document.getElementById('aiSection').scrollIntoView({behavior:'smooth'})}},
 askai(){openSheet('Ask AI',`<textarea id="askPrompt" rows="5" placeholder="Apna prompt likho...">${esc($('promptInput').value)}</textarea><p class="muted">Tool dabate hi prompt copy ho jayega, wahan paste kar dena.</p><div class="chips" style="margin-bottom:12px"><button class="btn ghost" data-template="Mere aaj ke din ka simple aur practical plan banao.">🗓️ Plan my day</button><button class="btn ghost" data-template="Mujhe Spanish me practice karwao. Ek ek karke question poochho aur meri galti correct karo.">🇪🇸 Spanish practice</button><button class="btn ghost" data-template="Kharcha kam karne ke 5 practical tips do, simple Hinglish me.">💰 Budget tips</button><button class="btn ghost" data-template="Ek product ke liye catchy description likho. Product hai: ">🛍️ Product description</button></div><div class="chips">${tools.slice(0,4).concat(tools[5]).map(t=>`<button class="btn ghost" data-ask-url="${t.url}">${t.name}</button>`).join('')}</div>`)},
-drivesync(){openSheet('Drive Sync (Vercel)',`<div class="syncstatus" id="driveStatusBox"><b id="driveStatus">${esc(driveStatusText)}</b><br><span class="muted" id="driveLastSync">${state.settings.lastSync?'Last sync: '+new Date(state.settings.lastSync).toLocaleString('en-IN'):'Abhi tak sync nahi hua'}</span></div>
-<p class="muted">Google Script hata diya hai. App Vercel par chalegi, Vercel API Drive Sheet me data save karegi.</p>
-<form id="driveForm"><input type="url" id="driveUrl" placeholder="Vercel App URL (same domain par hai to khali chhodo)" value="${esc(state.settings.driveUrl||'')}" style="flex:1 0 100%">
-<input type="text" id="driveToken" placeholder="App Passkey" value="${esc(state.settings.driveToken||'')}" style="flex:1">
+drivesync(){openSheet('Drive Connect',`<div class="syncstatus" id="driveStatusBox"><b id="driveStatus">${esc(driveStatusText)}</b><br><span class="muted" id="driveLastSync">${state.settings.lastSync?'Last sync: '+new Date(state.settings.lastSync).toLocaleString('en-IN'):'Abhi tak sync nahi hua'}</span></div>
+<p class="muted">Sirf 3 step: Vercel deploy, Client ID paste, Connect Drive karke Google login. Database account set hai: <b>krypto9ite26@gmail.com</b>. Data isi account ki Drive me <b>My Daily Dashboard - App Data.json</b> file me auto save hoga. Connect karte time yahi Gmail select karna.</p>
+<form id="driveForm"><input type="text" id="googleClientId" placeholder="Google OAuth Client ID paste karo" value="${esc(state.settings.googleClientId||'')}" style="flex:1 0 100%">
 <label class="habit" style="flex:0 0 auto"><input type="checkbox" id="driveAuto" ${state.settings.autoSync?'checked':''}> Auto-sync</label>
-<button class="btn red">Save &amp; Test</button></form>
-<div class="chips" style="margin-top:12px"><button class="btn ghost" id="driveUploadBtn">⬆️ Abhi Drive me Save Karo</button><button class="btn ghost" id="driveDownloadBtn">⬇️ Drive se Load Karo</button><button class="btn ghost" id="copyEnvBtn">📋 Vercel Env Copy Karo</button></div>
-<div class="chips"><a class="btn ghost" target="_blank" rel="noopener" href="${DRIVE}">Drive Sheet Kholo</a><a class="btn ghost" target="_blank" rel="noopener" href="https://vercel.com/dashboard">Vercel Kholo</a></div>
-<h3>Ek baar ka setup</h3><ol class="setupsteps">
-<li>Vercel project deploy karo</li>
-<li>Google Cloud me <b>Google Sheets API</b> enable karke <b>Service Account</b> banao</li>
-<li>Drive Sheet ko service account email par <b>Editor</b> share karo</li>
-<li>Vercel Environment Variables me service account email, private key, sheet ID aur app passkey dalo</li>
-<li>Redeploy karke yaha <b>Save &amp; Test</b> dabao</li></ol>
-<p class="muted">Private key sirf Vercel Environment Variables me dalni hai, app ya code me nahi. Passkey bhi share mat karna.</p>`);
-$('driveForm').onsubmit=async e=>{e.preventDefault();state.settings.driveUrl=$('driveUrl').value.trim().replace(/\/$/,'');state.settings.driveToken=$('driveToken').value.trim();state.settings.autoSync=$('driveAuto').checked;save(false);await driveConnectSync()};
+<button class="btn red">☁️ Connect Drive</button></form>
+<div class="chips" style="margin-top:12px"><button class="btn ghost" id="driveUploadBtn">⬆️ Abhi Drive me Save Karo</button><button class="btn ghost" id="driveDownloadBtn">⬇️ Drive se Load Karo</button><button class="btn ghost" id="copyOriginBtn">📋 Vercel Domain Copy Karo</button></div>
+<div class="chips"><a class="btn ghost" target="_blank" rel="noopener" href="https://drive.google.com/">Drive Kholo</a><a class="btn ghost" target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/credentials">Client ID Banao</a></div>
+<h3>Sirf ye setup hai</h3><ol class="setupsteps">
+<li>App ko <b>Vercel par deploy</b> karo</li>
+<li><b>krypto9ite26@gmail.com</b> se Google Cloud Console kholo, <b>Drive API enable</b> karke <b>OAuth Client ID (Web application)</b> banao. Authorized JavaScript origins me upar wala <b>Vercel Domain</b> paste karo</li>
+<li>Client ID yaha paste karke <b>Connect Drive</b> dabao aur Google login Allow karo</li></ol>
+<p class="muted">Client ID public hota hai, use app me dalna safe hai. Client Secret kabhi mat dalna. Google token expire ho jaye to bas Connect Drive dobara dabana padega.</p>`);
+$('driveForm').onsubmit=e=>{e.preventDefault();state.settings.googleClientId=$('googleClientId').value.trim();state.settings.autoSync=$('driveAuto').checked;save(false);connectDrive()};
 $('driveAuto').onchange=e=>{state.settings.autoSync=e.target.checked;save(false);toast(e.target.checked?'Auto-sync on ✓':'Auto-sync off')};
 $('driveUploadBtn').onclick=()=>driveUpload(true);
 $('driveDownloadBtn').onclick=()=>driveDownload(true);
-$('copyEnvBtn').onclick=async()=>{const txt='GOOGLE_SERVICE_ACCOUNT_EMAIL=\nGOOGLE_PRIVATE_KEY=\nGOOGLE_SHEET_ID=1AQX0rgJoWJZGR5bR_uaLVNJDdc2qxCpV52eSCLyIbz0\nAPP_PASSKEY='+$('driveToken').value.trim();
-try{await navigator.clipboard.writeText(txt);toast('Vercel env copy ho gaya 📋')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Vercel env copy ho gaya 📋')}}},
+$('copyOriginBtn').onclick=async()=>{const origin=location.origin==='null'?'Pehle app Vercel par deploy karo':location.origin;
+try{await navigator.clipboard.writeText(origin);toast('Domain copy ho gaya: '+origin)}catch(e){toast(origin)}}},
 
 settings(){openSheet('Settings',`<label class="muted">Greeting me naam</label><form id="nameForm" style="margin-top:7px"><input type="text" id="setName" value="${esc(state.settings.name||'Bhai')}"><button class="btn red">Save</button></form>
-<div class="chips"><button class="btn red" data-open-panel="drivesync">☁️ Drive Sync (Vercel) Setup</button></div><h3>🎨 Accent Color</h3><div class="accentrow">${[['red','#ef3340'],['blue','#2563eb'],['green','#059669'],['purple','#7c3aed'],['orange','#ea580c']].map(a=>`<button class="accentdot ${state.settings.accent===a[0]?'active':''}" data-accent-set="${a[0]}" style="background:${a[1]}" title="${a[0]}"></button>`).join('')}</div>
+<div class="chips"><button class="btn red" data-open-panel="drivesync">☁️ Drive Connect Setup</button></div><h3>🎨 Accent Color</h3><div class="accentrow">${[['red','#ef3340'],['blue','#2563eb'],['green','#059669'],['purple','#7c3aed'],['orange','#ea580c']].map(a=>`<button class="accentdot ${state.settings.accent===a[0]?'active':''}" data-accent-set="${a[0]}" style="background:${a[1]}" title="${a[0]}"></button>`).join('')}</div>
 <h3>📐 Density</h3><div class="chips"><button class="btn ${state.settings.density==='compact'?'red':'ghost'}" data-density-set="compact">Compact</button><button class="btn ${state.settings.density==='comfortable'?'red':'ghost'}" data-density-set="comfortable">Comfortable</button></div>
 <h3>🔔 Reminder Notifications</h3><p class="muted">App khula ho to reminder time par alert aayega. Browser notification ke liye permission do.</p><button class="btn ghost" id="enableNotif">${state.settings.notifications?'Notifications On ✓':'Enable Notifications'}</button>
 <h3>⌨️ Shortcuts</h3><p class="muted"><span class="kbd">Ctrl</span>+<span class="kbd">K</span> Search · <span class="kbd">B</span> Budget · <span class="kbd">R</span> Quick Reminder · <span class="kbd">N</span> Quick Note · <span class="kbd">Esc</span> Close</p>`);
@@ -455,14 +452,14 @@ applySettings();
 
 
 
-const DEFAULT_APP_PASSKEY='dash-37b102312fcbcace';
-if(!state.settings.driveToken)state.settings.driveToken=DEFAULT_APP_PASSKEY;
+
 if(typeof state.settings.autoSync!=='boolean')state.settings.autoSync=true;
-if(typeof state.settings.driveUrl!=='string'||state.settings.driveUrl.includes('script.google.com'))state.settings.driveUrl='';
-let driveStatusText='☁️ Drive setup baki hai',pendingDriveSync=false;
-function apiBase(){return (state.settings.driveUrl||'').trim().replace(/\/$/,'')}
-function stateEndpoint(){const b=apiBase();if(b)return b+'/api/state';if(location.protocol==='http:'||location.protocol==='https:')return '/api/state';return ''}
-function driveConnected(){return !!(state.settings.driveToken&&stateEndpoint())}
+if(!state.settings.googleClientId)state.settings.googleClientId='671249182049-k5uvbda40f4fo6c59ho29ktj5kutsibt.apps.googleusercontent.com';
+let driveStatusText='☁️ Drive connect karo',pendingDriveSync=false,driveAccessToken=sessionStorage.getItem('driveAccessToken')||'',driveTokenExp=Number(sessionStorage.getItem('driveTokenExp')||0);
+const DRIVE_FILE_NAME='My Daily Dashboard - App Data.json';
+const DRIVE_ACCOUNT_EMAIL='krypto9ite26@gmail.com';
+state.settings.driveAccountEmail=DRIVE_ACCOUNT_EMAIL;
+function driveConnected(){return !!(driveAccessToken&&Date.now()<driveTokenExp)}
 function setSyncStatus(text,mode){driveStatusText=text;const pill=$('syncPill');if(pill){pill.textContent=text.replace('Drive','Drive:').replace('::',':');
 pill.style.borderColor=mode==='ok'?'#2a9d8f':mode==='err'?'#ef3340':mode==='busy'?'#ffb703':''}
 const box=$('driveStatusBox'),st=$('driveStatus'),ls=$('driveLastSync');
@@ -470,50 +467,66 @@ if(st)st.textContent=text;if(box)box.className='syncstatus '+(mode||'');
 if(ls)ls.textContent=state.settings.lastSync?'Last sync: '+new Date(state.settings.lastSync).toLocaleString('en-IN'):'Abhi tak sync nahi hua'}
 function scheduleDriveSync(){if(!driveConnected()||!state.settings.autoSync)return;pendingDriveSync=true;setSyncStatus('☁️ Drive Saving...','busy');
 clearTimeout(driveSyncTimer);driveSyncTimer=setTimeout(()=>driveUpload(false),1800)}
-async function apiJson(res){let data=null;try{data=await res.json()}catch(e){}
-if(!res.ok||!data||data.ok===false)throw new Error((data&&data.error)||('API error '+res.status));return data}
-async function driveLoad(){if(!driveConnected())throw new Error('Vercel API setup baki hai');
-const res=await fetch(stateEndpoint(),{headers:{'x-app-passkey':state.settings.driveToken}});
-return apiJson(res)}
-async function driveUpload(manual){if(!driveConnected()){setSyncStatus('☁️ Drive setup baki hai','err');if(manual){openPanel('drivesync');toast('Pehle Vercel setup karo')}return false}
+function connectDrive(){if(!state.settings.googleClientId){toast('Pehle Client ID paste karo');return}
+if(!(window.google&&google.accounts&&google.accounts.oauth2)){toast('Google login load ho raha hai, 2 second baad phir dabao');return}
+const client=google.accounts.oauth2.initTokenClient({client_id:state.settings.googleClientId,login_hint:DRIVE_ACCOUNT_EMAIL,scope:'https://www.googleapis.com/auth/drive.file',
+callback:async resp=>{if(resp.error){setSyncStatus('☁️ Drive Error','err');toast(resp.error);return}
+driveAccessToken=resp.access_token;driveTokenExp=Date.now()+((resp.expires_in||3600)-60)*1000;
+sessionStorage.setItem('driveAccessToken',driveAccessToken);sessionStorage.setItem('driveTokenExp',String(driveTokenExp));
+toast('Drive connected ✓');await driveConnectSync()},
+error_callback:err=>{setSyncStatus('☁️ Drive Error','err');toast('Google login cancel ya error ho gaya')}});
+client.requestAccessToken({prompt:driveConnected()?'':'select_account consent'})}
+async function driveApi(url,options){const res=await fetch(url,{...(options||{}),headers:{Authorization:'Bearer '+driveAccessToken,...((options&&options.headers)||{})}});
+if(res.status===401){driveAccessToken='';driveTokenExp=0;sessionStorage.removeItem('driveAccessToken');setSyncStatus('☁️ Drive reconnect karo','err');throw new Error('Drive token expire ho gaya, Connect Drive dobara dabao')}
+if(!res.ok){let msg='Drive API error '+res.status;try{const d=await res.json();msg=(d.error&&d.error.message)||msg}catch(e){}throw new Error(msg)}
+return res}
+async function findDriveFile(){if(state.settings.driveFileId)return state.settings.driveFileId;
+const q=encodeURIComponent("name='"+DRIVE_FILE_NAME+"' and trashed=false");
+const res=await driveApi('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,name,modifiedTime)&pageSize=1');
+const data=await res.json();const file=data.files&&data.files[0];
+if(file){state.settings.driveFileId=file.id;save(false);return file.id}return ''}
+async function driveLoad(){if(!driveConnected())throw new Error('Pehle Connect Drive karo');
+const id=await findDriveFile();if(!id)return{ok:true,empty:true,updatedAt:0,state:null};
+const res=await driveApi('https://www.googleapis.com/drive/v3/files/'+id+'?alt=media');
+const remoteState=await res.json();
+return{ok:true,empty:false,updatedAt:remoteState.updatedAt||0,state:remoteState}}
+async function driveUpload(manual){if(!driveConnected()){setSyncStatus('☁️ Drive connect karo','err');if(manual){openPanel('drivesync');toast('Pehle Connect Drive karo')}return false}
 try{pendingDriveSync=false;if(manual||!state.updatedAt)state.updatedAt=Date.now();save(false);
 setSyncStatus('☁️ Drive Saving...','busy');
-const res=await fetch(stateEndpoint(),{method:'POST',headers:{'Content-Type':'application/json','x-app-passkey':state.settings.driveToken},body:JSON.stringify({token:state.settings.driveToken,state:state})});
-const data=await apiJson(res);
-if(data.updatedAt>=state.updatedAt){state.settings.lastSync=Date.now();save(false);setSyncStatus('☁️ Drive Saved ✓','ok');if(manual)toast('Drive me save ho gaya ✓');return true}
-setSyncStatus('☁️ Drive verify nahi hua','err');return false}
+const json=JSON.stringify(state);const id=await findDriveFile();
+if(id){await driveApi('https://www.googleapis.com/upload/drive/v3/files/'+id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:json})}
+else{const boundary='dash'+Date.now();
+const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:DRIVE_FILE_NAME,mimeType:'application/json'})+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+json+'\r\n--'+boundary+'--';
+const res=await driveApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body:body});
+const data=await res.json();state.settings.driveFileId=data.id}
+state.settings.lastSync=Date.now();save(false);setSyncStatus('☁️ Drive Saved ✓','ok');if(manual)toast('Drive me save ho gaya ✓');return true}
 catch(e){setSyncStatus('☁️ Drive Error','err');if(manual)toast(e.message);return false}}
 function normalizeState(){['reminders','notes','events','spanish','expenses','focusTasks','habits','customLinks','storeLinks','accountLinks','logs','banks','creditCards','pinnedTools','practiceDates','notified'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[]});
 if(!state.calendarNotes)state.calendarNotes={};if(!state.habitLog)state.habitLog={};if(!state.settings)state.settings={};
 if(typeof state.notepad!=='string')state.notepad='';if(typeof state.budget!=='number')state.budget=4000;if(typeof state.savingsGoal!=='number')state.savingsGoal=500}
-function applyRemoteState(remoteState){const conn={driveUrl:state.settings.driveUrl,driveToken:state.settings.driveToken,autoSync:state.settings.autoSync};
+function applyRemoteState(remoteState){const conn={googleClientId:state.settings.googleClientId,driveFileId:state.settings.driveFileId,autoSync:state.settings.autoSync};
 state=remoteState;normalizeState();Object.assign(state.settings,conn);state.settings.lastSync=Date.now();
 applyingRemote=true;save(false);applyingRemote=false;applySettings();renderHome();
 if(!$('budgetView').classList.contains('hidden'))renderBudgetView();setSyncStatus('☁️ Drive Saved ✓','ok')}
-async function driveDownload(manual){if(!driveConnected()){openPanel('drivesync');toast('Pehle Vercel setup karo');return false}
+async function driveDownload(manual){if(!driveConnected()){openPanel('drivesync');toast('Pehle Connect Drive karo');return false}
 try{setSyncStatus('☁️ Drive Loading...','busy');const remote=await driveLoad();
 if(remote.empty||!remote.state){setSyncStatus('☁️ Drive khali hai','err');if(manual)toast('Drive me abhi data nahi hai');return false}
 if(manual&&!confirm('Drive wala data app me load karu? App ka current data replace ho jayega.')){setSyncStatus('☁️ Drive connected','ok');return false}
 applyRemoteState(remote.state);if(manual)toast('Drive se data load ho gaya ✓');return true}
 catch(e){setSyncStatus('☁️ Drive Error','err');if(manual)toast(e.message);return false}}
-async function driveConnectSync(){if(!driveConnected()){toast('Vercel URL ya same domain par app kholo, passkey bhi chahiye');return}
-try{setSyncStatus('☁️ Drive Checking...','busy');const remote=await driveLoad();
+async function driveConnectSync(){try{setSyncStatus('☁️ Drive Checking...','busy');const remote=await driveLoad();
 if(remote.empty||!remote.state||(state.updatedAt||0)>remote.updatedAt){await driveUpload(true)}
 else if(remote.updatedAt>(state.updatedAt||0)){applyRemoteState(remote.state);toast('Drive se latest data load ho gaya ✓')}
 else{state.settings.lastSync=Date.now();save(false);setSyncStatus('☁️ Drive Saved ✓','ok');toast('Drive connected ✓')}}
 catch(e){setSyncStatus('☁️ Drive Error','err');toast(e.message)}}
-async function driveInitialSync(){if(!driveConnected()){setSyncStatus('☁️ Drive setup baki hai','');window.__driveReady=true;return}
+async function driveInitialSync(){window.__driveReady=true;
+if(!driveConnected()){setSyncStatus(state.settings.googleClientId?'☁️ Drive connect karo':'☁️ Drive setup baki hai','');return}
 try{setSyncStatus('☁️ Drive Checking...','busy');const remote=await driveLoad();
 if(remote.empty||!remote.state||(state.updatedAt||0)>remote.updatedAt)await driveUpload(false);
 else if(remote.updatedAt>(state.updatedAt||0))applyRemoteState(remote.state);
 else setSyncStatus('☁️ Drive Saved ✓','ok')}
-catch(e){setSyncStatus('☁️ Drive Error','err')}
-finally{window.__driveReady=true;if(driveConnected()&&state.settings.autoSync&&(state.updatedAt||0)>(state.settings.lastSync||0))scheduleDriveSync()}}
-function flushDriveSync(){if(!pendingDriveSync||!driveConnected())return;try{const payload=JSON.stringify({token:state.settings.driveToken,state:state});
-navigator.sendBeacon(stateEndpoint(),new Blob([payload],{type:'application/json'}));pendingDriveSync=false}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)flushDriveSync()});
-window.addEventListener('pagehide',flushDriveSync);
-setSyncStatus(driveConnected()?'☁️ Drive Checking...':'☁️ Drive setup baki hai',driveConnected()?'busy':'');
+catch(e){setSyncStatus('☁️ Drive reconnect karo','err')}}
+setSyncStatus(driveConnected()?'☁️ Drive Checking...':(state.settings.googleClientId?'☁️ Drive connect karo':'☁️ Drive setup baki hai'),driveConnected()?'busy':'');
 driveInitialSync();
 
 renderHome();
