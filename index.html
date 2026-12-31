@@ -80,6 +80,25 @@ body.comfortable{font-size:16px}body.comfortable .appcard{min-height:152px;paddi
 .syncstatus{border:1px solid #2a3850;background:#121c2e;border-radius:15px;padding:13px;margin:12px 0;line-height:1.5}
 .syncstatus.ok{border-color:#2a9d8f}.syncstatus.err{border-color:#ef3340}.syncstatus.busy{border-color:#ffb703}
 .setupsteps{line-height:1.65;color:#dbe6f5;padding-left:22px}.setupsteps b{color:#fff}
+
+/* compact update */
+section{margin:14px 0!important}section>h2{font-size:20px!important;margin:0 0 9px!important}
+.greet{padding:14px!important}.promptbox{padding:10px!important;margin:10px 0!important}
+.quickcard{padding:12px!important}.quickcard h3{margin:0 0 9px!important;font-size:16px!important}
+.cards{gap:10px!important}.appcard{min-height:102px!important;padding:12px!important}
+.icon{width:38px!important;height:38px!important;font-size:20px!important}
+.ctitle{font-size:15px!important}.csub{font-size:12px!important}
+.item{padding:8px 10px!important;margin:6px 0!important}
+input,select,textarea{padding:9px 11px!important}.btn{padding:8px 12px!important}
+.foldertabs,.socialtabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.tabbtn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:700;font-size:13px}
+.tabbtn.active{background:#ef3340;color:#fff;border-color:transparent}
+.datelist{max-height:430px;overflow:auto;padding-right:2px}
+.calrow{padding:5px 8px!important;margin:4px 0!important}
+.binsights{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:12px}
+.binsight{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:10px}
+.binsight span{display:block;font-size:12px;opacity:.75}.binsight b{font-size:17px}
+.uploadbox{border:1.5px dashed rgba(255,255,255,.3);border-radius:14px;padding:14px;text-align:center;margin:10px 0}
 </style><script src="https://accounts.google.com/gsi/client" async defer></script></head><body>
 <aside id="sidebar"><div class="side-logo">My Daily<br>Dashboard</div><div class="side-sub" id="sideDate"></div>
 <div class="side-label">MENU</div>
@@ -93,7 +112,7 @@ body.comfortable{font-size:16px}body.comfortable .appcard{min-height:152px;paddi
 <div class="side-label">QUICK ACTIONS</div>
 <button class="navitem" data-nav="quickreminder">🔔 Quick Reminder</button>
 <button class="navitem" data-nav="quicknote2">📄 Quick Note</button>
-<button class="navitem" data-panel="addlink">＋ Add Link</button>
+<button class="navitem" data-panel="pdfdocs">📕 PDF Vault</button><button class="navitem" data-panel="accounts">📱 Social Accounts</button><button class="navitem" data-panel="addlink">＋ Add Link</button>
 <button class="navitem" id="sideAsk">🤖 Ask AI</button>
 <div class="side-label">DATA</div>
 <button class="navitem" data-panel="drivesync">☁️ Drive Connect</button>
@@ -116,14 +135,14 @@ body.comfortable{font-size:16px}body.comfortable .appcard{min-height:152px;paddi
 <div class="snaprow"><div class="snapline"><span>Reminders done</span><span id="snapRemText"></span></div><div class="snapbar"><div id="snapRemBar" style="background:#2a9d8f"></div></div></div>
 <div class="snaprow"><div class="snapline"><span>Focus tasks</span><span id="snapFocusText"></span></div><div class="snapbar"><div id="snapFocusBar" style="background:#ffb703"></div></div></div>
 </div></div>
-<div class="promptbox">
-<div class="prow"><input id="promptInput" placeholder="Write a prompt once, send anywhere..."><button class="btn" id="copyPrompt">⧉ Copy</button></div>
-<div class="prow"><input id="filterInput" placeholder="🔍  Filter apps..."><div class="viewbtns"><button class="btn active" id="gridBtn">▦</button><button class="btn" id="listBtn">☰</button></div></div>
-</div>
 <section id="quickadd"><h2>Quick Add</h2><div class="quickgrid">
 <div class="quickcard t-red" id="quickReminderCard"><h3>🔔 Quick Reminder</h3><form id="quickRemForm"><input type="text" id="quickRemText" placeholder="Reminder likho..." required><button type="button" class="btn ghost" data-voice-target="quickRemText" title="Voice">🎙️</button><input type="time" id="quickRemTime" value="09:00" style="flex:0 0 122px"><button class="btn red">＋ Add</button></form><div class="quicklatest" id="quickRemLatest"></div></div>
 <div class="quickcard t-brown" id="quickNoteCard"><h3>📄 Quick Note</h3><form id="quickNoteForm"><input type="text" id="quickNoteText" placeholder="Note likho..." required><button type="button" class="btn ghost" data-voice-target="quickNoteText" title="Voice">🎙️</button><button class="btn red">＋ Add</button></form><div class="quicklatest" id="quickNoteLatest"></div></div>
-</div></section>
+</div></section><section id="datelistSection"><div class="quickcard"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>🗓️ Datewise Notes</h3><span><button class="btn ghost" id="dlPrev">←</button> <b id="dlTitle"></b> <button class="btn ghost" id="dlNext">→</button> <button class="btn ghost" id="dlToday">Today</button></span></div><div class="datelist" id="dateList"></div></div></section><div class="promptbox">
+<div class="prow"><input id="promptInput" placeholder="Write a prompt once, send anywhere..."><button class="btn" id="copyPrompt">⧉ Copy</button></div>
+<div class="prow"><input id="filterInput" placeholder="🔍  Filter apps..."><div class="viewbtns"><button class="btn active" id="gridBtn">▦</button><button class="btn" id="listBtn">☰</button></div></div>
+</div>
+
 <section id="todayfocus"><h2>Today Focus &amp; Habits</h2><div class="quickgrid">
 <div class="quickcard t-blue"><h3>🎯 Aaj ke Focus Tasks</h3><form id="focusForm"><input type="text" id="focusText" placeholder="Sabse important kaam likho..." required><button class="btn red">＋ Add</button></form><div id="focusList"></div></div>
 <div class="quickcard t-green"><h3>🌱 Daily Habits</h3><div class="habitgrid" id="habitList"></div><form id="habitForm"><input type="text" id="habitText" placeholder="Nayi habit, jaise 📚 Reading" required><button class="btn ghost">＋ Habit</button></form>
@@ -138,7 +157,7 @@ body.comfortable{font-size:16px}body.comfortable .appcard{min-height:152px;paddi
 <section data-section id="notesdocs"><h2>Notes &amp; Docs</h2><div class="cards">
 <button class="appcard t-red" data-panel="notepad"><span class="arrow">↗</span><div class="icon">📝</div><div class="ctitle">Notepad</div><div class="csub">My Notepad</div></button>
 <button class="appcard" data-panel="quicknote"><span class="arrow">↗</span><div class="icon yellow">📄</div><div class="ctitle">Quick Note</div><div class="csub">Fast thoughts</div></button>
-<button class="appcard" data-panel="pdfdocs"><span class="arrow">↗</span><div class="icon white">📕</div><div class="ctitle">PDF Docs</div><div class="csub">Drive PDFs</div></button>
+<button class="appcard" data-panel="pdfdocs"><span class="arrow">↗</span><div class="icon white">📕</div><div class="ctitle">PDF Docs</div><div class="csub">Folders · Upload PDF</div></button>
 <button class="appcard t-brown" data-panel="jpgupload"><span class="arrow">↗</span><div class="icon yellow">🖼️</div><div class="ctitle">JPG Upload</div><div class="csub">Photos to Drive</div></button>
 <a class="appcard t-blue" target="_blank" rel="noopener" href="https://docs.google.com"><span class="arrow">↗</span><div class="icon white">📘</div><div class="ctitle">Google Docs</div><div class="csub">Live documents</div></a>
 <a class="appcard t-green" target="_blank" rel="noopener" href="https://sheets.google.com"><span class="arrow">↗</span><div class="icon white">📗</div><div class="ctitle">Google Sheets</div><div class="csub">Live spreadsheets</div></a>
@@ -162,7 +181,7 @@ body.comfortable{font-size:16px}body.comfortable .appcard{min-height:152px;paddi
 <section data-section id="drivestores"><h2>Drive, Stores &amp; Accounts</h2><div class="cards">
 <a class="appcard t-brown" target="_blank" rel="noopener" href="https://drive.google.com"><span class="arrow">↗</span><div class="icon white">☁️</div><div class="ctitle">Google Drive</div><div class="csub">Drive PDFs</div></a>
 <button class="appcard t-red" data-panel="stores"><span class="arrow">↗</span><div class="icon">🛍️</div><div class="ctitle">E-commerce Stores</div><div class="csub">Add store links</div></button>
-<button class="appcard" data-panel="accounts"><span class="arrow">↗</span><div class="icon">📱</div><div class="ctitle">Accounts Hub</div><div class="csub">IG · FB · YouTube</div></button>
+<button class="appcard" data-panel="accounts"><span class="arrow">↗</span><div class="icon">📱</div><div class="ctitle">Social Accounts</div><div class="csub">FB · IG · YT + more</div></button>
 <a class="appcard t-green" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1AQX0rgJoWJZGR5bR_uaLVNJDdc2qxCpV52eSCLyIbz0/edit?usp=drivesdk"><span class="arrow">↗</span><div class="icon white">📊</div><div class="ctitle">Drive Database</div><div class="csub">Dashboard sheet</div></a>
 </div></section>
 <div class="footer"></div>
@@ -174,7 +193,7 @@ body.comfortable{font-size:16px}body.comfortable .appcard{min-height:152px;paddi
 <div class="bstat"><span>Income</span><b id="bIncome" style="color:#4ade80"></b></div>
 <div class="bstat"><span>Spent</span><b id="bSpent" style="color:#ff8a7a"></b></div>
 <div class="bstat"><span>Remaining</span><b id="bRemaining"></b></div></div>
-<div class="progress" style="margin-top:16px"><div class="bar" id="bBar"></div></div><div class="muted" id="bProgressText" style="margin-top:8px"></div></div>
+<div class="progress" style="margin-top:16px"><div class="bar" id="bBar"></div></div><div class="muted" id="bProgressText" style="margin-top:8px"></div><div class="binsights" id="bInsights"></div></div>
 <div class="bgrid">
 <div class="bpanel"><h3>➕ Add Income / Expense</h3><form id="budgetTxnForm">
 <input type="text" id="txnName" placeholder="Name" required>
@@ -189,7 +208,7 @@ body.comfortable{font-size:16px}body.comfortable .appcard{min-height:152px;paddi
 <div class="progress"><div class="bar" id="goalBar" style="background:#ffb703"></div></div><div class="muted" id="goalText" style="margin-top:8px"></div></div>
 <div class="bpanel"><h3>📊 Category Breakdown</h3><div id="catBreakdown"></div></div>
 </div>
-<div class="bpanel"><h3>⇄ Transactions</h3><div class="bfilters"><button class="bfilter active" data-bfilter="all">All</button><button class="bfilter" data-bfilter="expense">Expenses</button><button class="bfilter" data-bfilter="income">Income</button></div><div id="budgetTxns"></div></div>
+<div class="bpanel"><h3>⇄ Transactions</h3><div class="bfilters"><button class="bfilter active" data-bfilter="all">All</button><button class="bfilter" data-bfilter="expense">Expenses</button><button class="bfilter" data-bfilter="income">Income</button><input type="text" id="txnSearch" placeholder="🔍 Search transaction / category" style="flex:1;min-width:170px"><button class="btn ghost" id="exportCsv">⬇️ CSV</button></div><div id="budgetTxns"></div></div>
 <div class="footer"></div></main>
 <div id="toast"></div>
 <button class="fab" id="askAiBtn">🤖 Ask AI</button>
@@ -209,7 +228,13 @@ if(typeof state.notepad!=='string')state.notepad='';if(!state.calendarNotes)stat
 if(!state.settings)state.settings={name:'Bhai',accent:'red',density:'compact',notifications:false};
 if(!Array.isArray(state.focusTasks))state.focusTasks=[];
 if(!Array.isArray(state.habits)||!state.habits.length)state.habits=[{id:'water',name:'💧 Paani'},{id:'spanish',name:'🇪🇸 Spanish'},{id:'exercise',name:'🏃 Exercise'},{id:'reading',name:'📚 Reading'}];
-if(!state.habitLog)state.habitLog={};if(!Array.isArray(state.practiceDates))state.practiceDates=[];if(!Array.isArray(state.notified))state.notified=[];
+if(!state.habitLog)state.habitLog={};
+if(!Array.isArray(state.pdfDocs))state.pdfDocs=[];
+if(!state.socialAccounts||typeof state.socialAccounts!=='object')state.socialAccounts={};
+['facebook','instagram','youtube','x','linkedin','telegram','whatsapp','pinterest'].forEach(k=>{if(!Array.isArray(state.socialAccounts[k]))state.socialAccounts[k]=[]});
+if(typeof state.settings.spanishAutoDoc!=='boolean')state.settings.spanishAutoDoc=true;
+if(typeof state.settings.spanishDocId!=='string')state.settings.spanishDocId='';
+if(typeof state.settings.spanishDocName!=='string')state.settings.spanishDocName='';if(!Array.isArray(state.practiceDates))state.practiceDates=[];if(!Array.isArray(state.notified))state.notified=[];
 let applyingRemote=false,driveSyncTimer=null;const save=(touch=true)=>{if(touch)state.updatedAt=Date.now();localStorage.setItem(KEY,JSON.stringify(state));if(touch&&!applyingRemote&&window.__driveReady&&typeof scheduleDriveSync==='function')scheduleDriveSync()};save(false);
 let view=new Date();view.setDate(1),currentPanel='',currentTab='all';
 const phrases=[['No me queda otra que hacerlo.','I have no choice but to do it.'],['A pesar de todo, salió bien.','Despite everything, it turned out well.'],['En cuanto tenga tiempo, te llamo.','As soon as I have time, I will call you.'],['Me da igual.','It does not matter to me.'],['Por si acaso, lleva paraguas.','Just in case, take an umbrella.'],['De vez en cuando salgo a caminar.','From time to time I go for a walk.'],['Sin embargo, no estoy seguro.','However, I am not sure.'],['Es decir, mañana empezamos.','That is to say, we start tomorrow.'],['Llevo dos años aprendiendo español.','I have been learning Spanish for two years.'],['Acabo de llegar.','I have just arrived.'],['Suelo levantarme temprano.','I usually get up early.'],['Ojalá pudiera viajar más.','I wish I could travel more.'],['Aunque llueva, saldré.','Even if it rains, I will go out.'],['Cuanto más practico, mejor hablo.','The more I practice, the better I speak.']];
@@ -227,13 +252,13 @@ const spent=spentTotal();$('budgetSub').textContent='Remaining '+money(state.bud
 $('spanishSub').textContent=phraseToday()[0];
 const qr=state.reminders.filter(r=>!r.done).sort((a,b)=>a.time.localeCompare(b.time))[0];$('quickRemLatest').textContent=qr?'Next: '+qr.time+' · '+qr.text:'Koi pending reminder nahi hai';
 $('quickNoteLatest').textContent=state.notes[0]?'Latest: '+state.notes[0].text:'Koi note nahi hai';
-renderToday();renderTools();applyFilter()}
+renderToday();renderTools();applyFilter();if(window.renderDateList)renderDateList()}
 function applyFilter(){const q=$('filterInput').value.trim().toLowerCase();document.querySelectorAll('[data-section]').forEach(sec=>{if(sec.id==='aiSection'){sec.style.display=(!q||$('tools').children.length)?'':'none';return}let any=false;sec.querySelectorAll('.appcard').forEach(c=>{const show=!q||c.textContent.toLowerCase().includes(q);c.style.display=show?'':'none';if(show)any=true});sec.style.display=any?'':'none'})}
 function openSheet(title,html){$('sheetTitle').textContent=title;$('sheetBody').innerHTML=html;$('overlay').classList.add('open')}
 function closeSheet(){$('overlay').classList.remove('open');currentPanel=''}
 $('closeSheet').onclick=closeSheet;$('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeSheet()});
 const empty=t=>`<p class="empty">${t}</p>`;
-function expenseRows(){return state.expenses.map(e=>`<div class="item"><span><b>${esc(e.name)}</b> <span class="tag">${esc(e.category||'General')}</span><br><span class="muted">${esc(e.date||today())}</span></span><span style="color:${e.type==='income'?'#4ade80':'#ff8a7a'};font-weight:800">${e.type==='income'?'+':'-'}${money(e.amount)} <button class="iconbtn" data-exp-del="${e.id}">🗑️</button></span></div>`).join('')||empty('No transactions yet.')}
+function expenseRows(){return state.expenses.map(e=>`<div class="item"><span><b>${esc(e.name)}</b> <span class="tag">${esc(e.category||'General')}</span><br><span class="muted">${esc(e.date||today())}</span></span><span style="color:${e.type==='income'?'#4ade80':'#ff8a7a'};font-weight:800">${e.type==='income'?'+':'-'}${money(e.amount)} <button class="iconbtn" data-exp-edit="${e.id}" title="Edit">✏️</button> <button class="iconbtn" data-exp-del="${e.id}">🗑️</button></span></div>`).join('')||empty('No transactions yet.')}
 function expenseForm(){return `<form id="expForm"><input type="text" id="expName" placeholder="Name" required><select id="expType" style="flex:0 0 118px"><option value="expense">Expense</option><option value="income">Income</option></select><input type="text" id="expCat" placeholder="Category" style="flex:.6"><input type="number" id="expAmt" placeholder="₹" min="0" required style="width:100px;flex:0 0 100px"><input type="date" id="expDate" value="${today()}" style="flex:0 0 150px"><button class="btn red">Add</button></form>`}
 function wireExpense(){const f=$('expForm');if(f)f.onsubmit=e=>{e.preventDefault();state.expenses.unshift({id:uid(),name:$('expName').value.trim(),type:$('expType').value,category:$('expCat').value.trim(),amount:Number($('expAmt').value||0),date:$('expDate').value||today()});save();renderHome();panels[currentPanel]()}}
 function linkRows(list,key){return list.map(l=>`<div class="item"><a href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.name)}</b><br><span class="muted">${esc(l.url)}</span></a><button class="iconbtn" data-link-del="${key}:${l.id}">🗑️</button></div>`).join('')||empty('Abhi koi link add nahi hai.')}
@@ -258,7 +283,15 @@ const upd=()=>{$('wordCount').textContent=($('notepadText').value.trim()?$('note
 $('notepadText').oninput=e=>{state.notepad=e.target.value;save();upd()};$('copyNote').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(state.notepad);$('clearNote').onclick=()=>{if(confirm('Notepad clear kar du?')){state.notepad='';save();panels.notepad()}}},
 quicknote(){openSheet('Quick Note',`<form id="noteForm"><input type="text" id="noteText" placeholder="Fast thought likho" required><button class="btn red">Add</button></form>`+(state.notes.slice().sort((a,b)=>b.pinned-a.pinned).map(n=>`<div class="item"><span>${n.pinned?'📌 ':''}${esc(n.text)}</span><span><button class="iconbtn" data-note-pin="${n.id}">${n.pinned?'Unpin':'Pin'}</button> <button class="iconbtn" data-note-del="${n.id}">🗑️</button></span></div>`).join('')||empty('No notes yet.')));
 $('noteForm').onsubmit=e=>{e.preventDefault();state.notes.unshift({id:uid(),text:$('noteText').value.trim(),pinned:false});save();panels.quicknote()}},
-pdfdocs(){openSheet('PDF Docs',`<p class="muted">Drive ke PDF yahan se kholo.</p><div class="chips"><a class="btn red" target="_blank" rel="noopener" href="https://drive.google.com/drive/search?q=type:pdf">Open Drive PDFs</a><a class="btn ghost" target="_blank" rel="noopener" href="${DRIVE}">Drive Database</a><a class="btn ghost" target="_blank" rel="noopener" href="https://drive.google.com">Google Drive</a></div>`)},
+pdfdocs(){openSheet('📕 PDF Vault',`<p class="muted">Folder select karo, PDF upload karo. PDF seedha <b>krypto9ite26@gmail.com</b> ki Drive me <b>My Daily Dashboard PDFs</b> folder ke andar usi folder me save hogi.</p>
+<div class="foldertabs">${PDF_FOLDERS.map(f=>`<button class="tabbtn ${f===activePdfFolder?'active':''}" data-pdf-folder="${esc(f)}">📁 ${esc(f)} (${state.pdfDocs.filter(d=>d.folder===f).length})</button>`).join('')}</div>
+<div class="uploadbox"><b>📁 ${esc(activePdfFolder)}</b><br><span class="muted">Is folder me PDF upload karo</span><br><br>
+<label class="btn red" style="cursor:pointer">⬆️ PDF Upload Karo<input type="file" id="pdfFile" accept="application/pdf,.pdf" multiple style="display:none"></label>
+<button class="btn ghost" id="pdfRefresh">🔄 Drive se Refresh</button>
+<div class="muted" id="pdfStatus" style="margin-top:9px">${driveConnected()?'Drive connected hai, upload ready hai':'Pehle Drive Connect karo, fir upload hoga'}</div></div>
+<div id="pdfList">${pdfListHtml()}</div>
+<div class="chips"><button class="btn ghost" data-open-panel="drivesync">☁️ Drive Connect</button><a class="btn ghost" target="_blank" rel="noopener" href="https://drive.google.com/drive/search?q=type:pdf">Drive me saare PDF</a></div>`);
+wirePdfPanel()},
 jpgupload(){openSheet('JPG Upload',`<p class="muted">Photo select karke preview dekho, phir Drive khol ke upload karo. Standalone app bina Google login ke direct Drive upload nahi kar sakta.</p><input type="file" id="jpgFile" accept="image/*"><div id="jpgPrev" style="margin:13px 0"></div><a class="btn red" target="_blank" rel="noopener" href="https://drive.google.com/drive/my-drive">Open Drive to Upload</a>`);
 $('jpgFile').onchange=e=>{const f=e.target.files[0];if(f)$('jpgPrev').innerHTML=`<img src="${URL.createObjectURL(f)}" style="max-width:100%;border-radius:15px">`}},
 myfinance(){const spent=spentTotal();openSheet('My Finance',`<div class="stats"><div class="stat">Budget<b>${money(state.budget)}</b></div><div class="stat">Spent<b>${money(spent)}</b></div><div class="stat">Remaining<b>${money(state.budget-spent)}</b></div></div><div class="chips"><a class="btn red" target="_blank" rel="noopener" href="${DRIVE}">Open Finance Sheet</a><button class="btn ghost" data-open-panel="budget">Budget Planner</button><button class="btn ghost" data-open-panel="transactions">Transactions</button></div>`)},
@@ -269,16 +302,36 @@ overview(){const spent=spentTotal();openSheet('Bank Overview',`<div class="stats
 creditcards(){openSheet('Credit Cards',`<p class="muted">Sirf card ka naam, limit aur due rakho. Full card number mat daalo.</p><form id="ccForm"><input type="text" id="ccName" placeholder="Card name" required><input type="number" id="ccLimit" placeholder="Limit ₹" style="flex:0 0 115px"><input type="number" id="ccDue" placeholder="Due ₹" style="flex:0 0 105px"><input type="date" id="ccDate" style="flex:0 0 155px"><button class="btn red">Add</button></form>`+(state.creditCards.map(c=>`<div class="item"><span><b>${esc(c.name)}</b><br><span class="muted">Limit ${money(c.limit)} · Due ${money(c.due)} ${c.date?'· '+esc(c.date):''}</span></span><button class="iconbtn" data-cc-del="${c.id}">🗑️</button></div>`).join('')||empty('No cards saved yet.')));
 $('ccForm').onsubmit=e=>{e.preventDefault();state.creditCards.unshift({id:uid(),name:$('ccName').value.trim(),limit:Number($('ccLimit').value||0),due:Number($('ccDue').value||0),date:$('ccDate').value});save();panels.creditcards()}},
 transactions(){openSheet('Transactions',expenseForm()+expenseRows());wireExpense()},
-spanish(){const p=phraseToday();openSheet('Spanish Learning',`<div class="flash" id="flashCard"><span class="muted">Phrase of the Day · tap to flip</span><br><b id="flashText">${esc(p[0])}</b></div><form id="spForm"><input type="text" id="spText" placeholder="Spanish" required><input type="text" id="enText" placeholder="English meaning" required><button class="btn red">Add</button></form>`+(state.spanish.map(s=>`<div class="item"><label><input type="checkbox" data-sp-done="${s.id}" ${s.practicedDate===today()?'checked':''} style="width:auto"> <b>${esc(s.spanish)}</b><br><span class="muted">${esc(s.english)}</span></label><button class="iconbtn" data-sp-del="${s.id}">🗑️</button></div>`).join('')||empty('No Spanish words yet.')));
+spanish(){const p=phraseToday();openSheet('🇪🇸 Spanish Learning',`<div class="flash" id="flashCard"><span class="muted">Phrase of the Day · tap to flip</span><br><b id="flashText">${esc(p[0])}</b></div>
+<h3>🔤 Translator</h3>
+<form id="trForm"><select id="trDir" style="flex:0 0 150px"><option value="en-es">English → Spanish</option><option value="es-en">Spanish → English</option></select>
+<input type="text" id="trInput" placeholder="Sentence likho..." required style="flex:1">
+<button class="btn red">Translate</button></form>
+<textarea id="trResult" rows="2" placeholder="Translation yaha aayega, chaaho to edit karke correct kar lo" style="width:100%;margin-top:8px"></textarea>
+<div class="chips" style="margin-top:9px"><button class="btn ghost" id="trAddList">＋ List me Add Karo</button><button class="btn ghost" id="trSaveDoc">📘 Doc me Save Karo</button></div>
+<label class="habit" style="margin-top:10px"><input type="checkbox" id="autoDocToggle" ${state.settings.spanishAutoDoc?'checked':''}> Auto-save to Google Doc</label>
+<p class="muted" id="docStatus">${state.settings.spanishDocId?'Doc connected hai: '+esc(state.settings.spanishDocName||'Spanish Doc'):'Doc abhi connect nahi hai. Pehli baar save karne par app khud Doc bana degi, ya apne purane Doc ka link neeche paste kar do.'}</p>
+<form id="docLinkForm"><input type="text" id="docLinkInput" placeholder="Apne Spanish Google Doc ka link paste karo (optional)" style="flex:1"><button class="btn ghost">Doc Connect Karo</button></form>
+${state.settings.spanishDocId?`<div class="chips"><a class="btn ghost" target="_blank" rel="noopener" href="https://docs.google.com/document/d/${esc(state.settings.spanishDocId)}/edit">📘 Spanish Doc Kholo</a></div>`:''}
+<h3 style="margin-top:16px">📚 Meri Spanish List</h3>
+<form id="spForm"><input type="text" id="spText" placeholder="Spanish" required><input type="text" id="enText" placeholder="English meaning" required><button class="btn red">Add</button></form>`+(state.spanish.map(s=>`<div class="item"><label><input type="checkbox" data-sp-done="${s.id}" ${s.practicedDate===today()?'checked':''} style="width:auto"> <b>${esc(s.spanish)}</b><br><span class="muted">${esc(s.english)}</span></label><button class="iconbtn" data-sp-del="${s.id}">🗑️</button></div>`).join('')||empty('No Spanish words yet.')));
 let flipped=false;$('flashCard').onclick=()=>{flipped=!flipped;$('flashText').textContent=flipped?p[1]:p[0]};
-$('spForm').onsubmit=e=>{e.preventDefault();state.spanish.unshift({id:uid(),spanish:$('spText').value.trim(),english:$('enText').value.trim(),practicedDate:''});save();panels.spanish()}},
+wireSpanishPanel()},
 stores(){openSheet('E-commerce Stores',linkForm('storeForm')+linkRows(state.storeLinks,'storeLinks'));wireLinkForm('storeForm','storeLinks')},
-accounts(){openSheet('Accounts Hub',`<div class="chips" style="margin-bottom:14px"><a class="btn ghost" target="_blank" rel="noopener" href="https://instagram.com">Instagram</a><a class="btn ghost" target="_blank" rel="noopener" href="https://facebook.com">Facebook</a><a class="btn ghost" target="_blank" rel="noopener" href="https://youtube.com">YouTube</a></div>`+linkForm('accForm')+linkRows(state.accountLinks,'accountLinks'));wireLinkForm('accForm','accountLinks')},
+accounts(){openSheet('📱 Social Accounts',`<div class="socialtabs">${SOCIAL_PLATFORMS.map(p=>`<button class="tabbtn ${p.key===activeSocial?'active':''}" data-social-tab="${p.key}">${p.icon} ${p.label} (${(state.socialAccounts[p.key]||[]).length})</button>`).join('')}</div>
+<p class="muted"><b>${esc(socialPlatform().label)}</b> ke accounts yaha alag se dikhenge. Link khali chhoda to username se link khud ban jayega.</p>
+<form id="socialForm"><input type="text" id="socName" placeholder="Account naam, jaise Vanshi Home Decor" required>
+<input type="text" id="socUser" placeholder="${activeSocial==='whatsapp'?'Mobile number':'Username, jaise vanshihome'}">
+<input type="text" id="socUrl" placeholder="Profile link (optional)" style="flex:1 0 100%">
+<button class="btn red">＋ ${esc(socialPlatform().label)} Account Add Karo</button></form>
+<div id="socialList">${socialListHtml()}</div>
+${state.accountLinks.length?'<h3 style="margin-top:16px">Purane saved links</h3>'+linkRows(state.accountLinks,'accountLinks'):''}`);
+wireSocialPanel()},
 addlink(){openSheet('Add Link',`<form id="addLinkForm"><input type="text" id="linkName" placeholder="Name" required><input type="text" id="linkUrl" placeholder="Website link" required><select id="linkCat" style="flex:0 0 135px"><option value="custom">Custom</option><option value="chat">Chat</option><option value="research">Research</option><option value="notes">Notes</option></select><button class="btn red">Add Link</button></form>`);
 $('addLinkForm').onsubmit=e=>{e.preventDefault();state.customLinks.unshift({id:uid(),name:$('linkName').value.trim(),url:normUrl($('linkUrl').value.trim()),cat:$('linkCat').value});save();closeSheet();renderHome();document.getElementById('aiSection').scrollIntoView({behavior:'smooth'})}},
 askai(){openSheet('Ask AI',`<textarea id="askPrompt" rows="5" placeholder="Apna prompt likho...">${esc($('promptInput').value)}</textarea><p class="muted">Tool dabate hi prompt copy ho jayega, wahan paste kar dena.</p><div class="chips" style="margin-bottom:12px"><button class="btn ghost" data-template="Mere aaj ke din ka simple aur practical plan banao.">🗓️ Plan my day</button><button class="btn ghost" data-template="Mujhe Spanish me practice karwao. Ek ek karke question poochho aur meri galti correct karo.">🇪🇸 Spanish practice</button><button class="btn ghost" data-template="Kharcha kam karne ke 5 practical tips do, simple Hinglish me.">💰 Budget tips</button><button class="btn ghost" data-template="Ek product ke liye catchy description likho. Product hai: ">🛍️ Product description</button></div><div class="chips">${tools.slice(0,4).concat(tools[5]).map(t=>`<button class="btn ghost" data-ask-url="${t.url}">${t.name}</button>`).join('')}</div>`)},
 drivesync(){openSheet('Drive Connect',`<div class="syncstatus" id="driveStatusBox"><b id="driveStatus">${esc(driveStatusText)}</b><br><span class="muted" id="driveLastSync">${state.settings.lastSync?'Last sync: '+new Date(state.settings.lastSync).toLocaleString('en-IN'):'Abhi tak sync nahi hua'}</span></div>
-<p class="muted">Sirf 3 step: Vercel deploy, Client ID paste, Connect Drive karke Google login. Database account set hai: <b>krypto9ite26@gmail.com</b>. Data isi account ki Drive me <b>My Daily Dashboard - App Data.json</b> file me auto save hoga. Connect karte time yahi Gmail select karna.</p>
+<p class="muted">Sirf 3 step: Vercel deploy, Client ID paste, Connect Drive karke Google login. Data tumhari Drive me <b>My Daily Dashboard - App Data.json</b> file me auto save hoga.</p>
 <form id="driveForm"><input type="text" id="googleClientId" placeholder="Google OAuth Client ID paste karo" value="${esc(state.settings.googleClientId||'')}" style="flex:1 0 100%">
 <label class="habit" style="flex:0 0 auto"><input type="checkbox" id="driveAuto" ${state.settings.autoSync?'checked':''}> Auto-sync</label>
 <button class="btn red">☁️ Connect Drive</button></form>
@@ -286,7 +339,7 @@ drivesync(){openSheet('Drive Connect',`<div class="syncstatus" id="driveStatusBo
 <div class="chips"><a class="btn ghost" target="_blank" rel="noopener" href="https://drive.google.com/">Drive Kholo</a><a class="btn ghost" target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/credentials">Client ID Banao</a></div>
 <h3>Sirf ye setup hai</h3><ol class="setupsteps">
 <li>App ko <b>Vercel par deploy</b> karo</li>
-<li><b>krypto9ite26@gmail.com</b> se Google Cloud Console kholo, <b>Drive API enable</b> karke <b>OAuth Client ID (Web application)</b> banao. Authorized JavaScript origins me upar wala <b>Vercel Domain</b> paste karo</li>
+<li>Google Cloud me <b>Drive API enable</b> karke <b>OAuth Client ID (Web application)</b> banao. Authorized JavaScript origins me upar wala <b>Vercel Domain</b> paste karo</li>
 <li>Client ID yaha paste karke <b>Connect Drive</b> dabao aur Google login Allow karo</li></ol>
 <p class="muted">Client ID public hota hai, use app me dalna safe hai. Client Secret kabhi mat dalna. Google token expire ho jaye to bas Connect Drive dobara dabana padega.</p>`);
 $('driveForm').onsubmit=e=>{e.preventDefault();state.settings.googleClientId=$('googleClientId').value.trim();state.settings.autoSync=$('driveAuto').checked;save(false);connectDrive()};
@@ -365,12 +418,19 @@ $('goalBar').style.width=gpct+'%';$('goalText').textContent='Savings goal '+mone
 const cats={};state.expenses.filter(e=>(e.type||'expense')==='expense'&&monthOf(e)===budgetMonth).forEach(e=>{const c=e.category||'Other';cats[c]=(cats[c]||0)+Number(e.amount||0)});
 const rows=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
 $('catBreakdown').innerHTML=rows.length?rows.map(([c,v])=>`<div class="catrow"><div class="catline"><span>${esc(c)}</span><b>${money(v)}</b></div><div class="catbar"><div style="width:${spent?Math.round(v/spent*100):0}%"></div></div></div>`).join(''):empty('Is month me expense nahi hai.');
+const balance=income-spent,savRate=income?Math.round(balance/income*100):0;
+const dim=new Date(Number(budgetMonth.slice(0,4)),Number(budgetMonth.slice(5,7)),0).getDate();
+const elapsed=budgetMonth===today().slice(0,7)?new Date().getDate():dim;
+const dailyAvg=elapsed?Math.round(spent/elapsed):0,projected=dailyAvg*dim;
+const topCat=rows[0]?rows[0][0]+' · '+money(rows[0][1]):'—';
+if($('bInsights'))$('bInsights').innerHTML=`<div class="binsight"><span>Balance (Income - Spent)</span><b>${money(balance)}</b></div><div class="binsight"><span>Savings Rate</span><b>${savRate}%</b></div><div class="binsight"><span>Roz ka Average Kharcha</span><b>${money(dailyAvg)}</b></div><div class="binsight"><span>Month End Tak Andaz</span><b>${money(projected)}</b></div><div class="binsight"><span>Sabse Badi Category</span><b style="font-size:14px">${esc(topCat)}</b></div>`;
 let txns=state.expenses.filter(e=>monthOf(e)===budgetMonth);if(budgetFilter!=='all')txns=txns.filter(e=>(e.type||'expense')===budgetFilter);
+const tq=($('txnSearch')&&$('txnSearch').value||'').trim().toLowerCase();if(tq)txns=txns.filter(e=>(e.name+' '+(e.category||'')).toLowerCase().includes(tq));
 $('budgetTxns').innerHTML=txns.map(e=>`<div class="item"><span><b>${esc(e.name)}</b> <span class="tag">${esc(e.category||'Other')}</span><br><span class="muted">${esc(e.date||today())} · ${e.type==='income'?'Income':'Expense'}</span></span><span style="color:${e.type==='income'?'#4ade80':'#ff8a7a'};font-weight:800">${e.type==='income'?'+':'-'}${money(e.amount)} <button class="iconbtn" data-exp-del="${e.id}">🗑️</button></span></div>`).join('')||empty('Is filter me transaction nahi hai.')}
 $('budgetBack').onclick=()=>{setActiveNav('home');showHome('finance')};
 $('budgetMonth').onchange=e=>{budgetMonth=e.target.value||today().slice(0,7);renderBudgetView()};
 $('budgetSettingsForm').onsubmit=e=>{e.preventDefault();state.budget=Number($('setBudget').value||0);state.savingsGoal=Number($('setGoal').value||0);save();renderHome();renderBudgetView();toast('Budget save ho gaya ✓')};
-$('budgetTxnForm').onsubmit=e=>{e.preventDefault();const d=$('txnDate').value||today();state.expenses.unshift({id:uid(),name:$('txnName').value.trim(),type:$('txnType').value,category:$('txnCat').value,amount:Number($('txnAmt').value||0),date:d});budgetMonth=d.slice(0,7);save();renderHome();renderBudgetView();$('txnName').value='';$('txnAmt').value='';toast('Transaction add ho gaya ✓')};
+$('budgetTxnForm').onsubmit=e=>{e.preventDefault();const d=$('txnDate').value||today();const vals={name:$('txnName').value.trim(),type:$('txnType').value,category:$('txnCat').value,amount:Number($('txnAmt').value||0),date:d};if(window.editingTxnId){const ex=state.expenses.find(x=>x.id===window.editingTxnId);if(ex)Object.assign(ex,vals);window.editingTxnId=''}else state.expenses.unshift({id:uid(),...vals});budgetMonth=d.slice(0,7);save();renderHome();renderBudgetView();$('txnName').value='';$('txnAmt').value='';toast('Transaction add ho gaya ✓')};
 document.querySelectorAll('[data-bfilter]').forEach(b=>b.onclick=()=>{budgetFilter=b.dataset.bfilter;document.querySelectorAll('[data-bfilter]').forEach(x=>x.classList.toggle('active',x===b));renderBudgetView()});
 $('quickRemForm').onsubmit=e=>{e.preventDefault();state.reminders.push({id:uid(),date:today(),time:$('quickRemTime').value||'09:00',text:$('quickRemText').value.trim(),done:false});save();$('quickRemText').value='';renderHome();toast('Reminder add ho gaya ✓')};
 $('quickNoteForm').onsubmit=e=>{e.preventDefault();state.notes.unshift({id:uid(),text:$('quickNoteText').value.trim(),pinned:false});save();$('quickNoteText').value='';renderHome();toast('Note add ho gaya ✓')};
@@ -454,11 +514,9 @@ applySettings();
 
 
 if(typeof state.settings.autoSync!=='boolean')state.settings.autoSync=true;
-if(!state.settings.googleClientId)state.settings.googleClientId='671249182049-k5uvbda40f4fo6c59ho29ktj5kutsibt.apps.googleusercontent.com';
+if(typeof state.settings.googleClientId!=='string')state.settings.googleClientId='';
 let driveStatusText='☁️ Drive connect karo',pendingDriveSync=false,driveAccessToken=sessionStorage.getItem('driveAccessToken')||'',driveTokenExp=Number(sessionStorage.getItem('driveTokenExp')||0);
 const DRIVE_FILE_NAME='My Daily Dashboard - App Data.json';
-const DRIVE_ACCOUNT_EMAIL='krypto9ite26@gmail.com';
-state.settings.driveAccountEmail=DRIVE_ACCOUNT_EMAIL;
 function driveConnected(){return !!(driveAccessToken&&Date.now()<driveTokenExp)}
 function setSyncStatus(text,mode){driveStatusText=text;const pill=$('syncPill');if(pill){pill.textContent=text.replace('Drive','Drive:').replace('::',':');
 pill.style.borderColor=mode==='ok'?'#2a9d8f':mode==='err'?'#ef3340':mode==='busy'?'#ffb703':''}
@@ -469,13 +527,13 @@ function scheduleDriveSync(){if(!driveConnected()||!state.settings.autoSync)retu
 clearTimeout(driveSyncTimer);driveSyncTimer=setTimeout(()=>driveUpload(false),1800)}
 function connectDrive(){if(!state.settings.googleClientId){toast('Pehle Client ID paste karo');return}
 if(!(window.google&&google.accounts&&google.accounts.oauth2)){toast('Google login load ho raha hai, 2 second baad phir dabao');return}
-const client=google.accounts.oauth2.initTokenClient({client_id:state.settings.googleClientId,login_hint:DRIVE_ACCOUNT_EMAIL,scope:'https://www.googleapis.com/auth/drive.file',
+const client=google.accounts.oauth2.initTokenClient({client_id:state.settings.googleClientId,login_hint:DRIVE_ACCOUNT_EMAIL,scope:'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/documents',
 callback:async resp=>{if(resp.error){setSyncStatus('☁️ Drive Error','err');toast(resp.error);return}
 driveAccessToken=resp.access_token;driveTokenExp=Date.now()+((resp.expires_in||3600)-60)*1000;
 sessionStorage.setItem('driveAccessToken',driveAccessToken);sessionStorage.setItem('driveTokenExp',String(driveTokenExp));
 toast('Drive connected ✓');await driveConnectSync()},
 error_callback:err=>{setSyncStatus('☁️ Drive Error','err');toast('Google login cancel ya error ho gaya')}});
-client.requestAccessToken({prompt:driveConnected()?'':'select_account consent'})}
+client.requestAccessToken({prompt:driveConnected()?'':'consent'})}
 async function driveApi(url,options){const res=await fetch(url,{...(options||{}),headers:{Authorization:'Bearer '+driveAccessToken,...((options&&options.headers)||{})}});
 if(res.status===401){driveAccessToken='';driveTokenExp=0;sessionStorage.removeItem('driveAccessToken');setSyncStatus('☁️ Drive reconnect karo','err');throw new Error('Drive token expire ho gaya, Connect Drive dobara dabao')}
 if(!res.ok){let msg='Drive API error '+res.status;try{const d=await res.json();msg=(d.error&&d.error.message)||msg}catch(e){}throw new Error(msg)}
@@ -501,8 +559,8 @@ const res=await driveApi('https://www.googleapis.com/upload/drive/v3/files?uploa
 const data=await res.json();state.settings.driveFileId=data.id}
 state.settings.lastSync=Date.now();save(false);setSyncStatus('☁️ Drive Saved ✓','ok');if(manual)toast('Drive me save ho gaya ✓');return true}
 catch(e){setSyncStatus('☁️ Drive Error','err');if(manual)toast(e.message);return false}}
-function normalizeState(){['reminders','notes','events','spanish','expenses','focusTasks','habits','customLinks','storeLinks','accountLinks','logs','banks','creditCards','pinnedTools','practiceDates','notified'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[]});
-if(!state.calendarNotes)state.calendarNotes={};if(!state.habitLog)state.habitLog={};if(!state.settings)state.settings={};
+function normalizeState(){['reminders','notes','events','spanish','expenses','focusTasks','habits','customLinks','storeLinks','accountLinks','logs','banks','creditCards','pinnedTools','practiceDates','notified','pdfDocs'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[]});
+if(!state.calendarNotes)state.calendarNotes={};if(!state.habitLog)state.habitLog={};if(!state.socialAccounts||typeof state.socialAccounts!=='object')state.socialAccounts={};['facebook','instagram','youtube','x','linkedin','telegram','whatsapp','pinterest'].forEach(k=>{if(!Array.isArray(state.socialAccounts[k]))state.socialAccounts[k]=[]});if(!state.settings)state.settings={};
 if(typeof state.notepad!=='string')state.notepad='';if(typeof state.budget!=='number')state.budget=4000;if(typeof state.savingsGoal!=='number')state.savingsGoal=500}
 function applyRemoteState(remoteState){const conn={googleClientId:state.settings.googleClientId,driveFileId:state.settings.driveFileId,autoSync:state.settings.autoSync};
 state=remoteState;normalizeState();Object.assign(state.settings,conn);state.settings.lastSync=Date.now();
@@ -526,6 +584,154 @@ if(remote.empty||!remote.state||(state.updatedAt||0)>remote.updatedAt)await driv
 else if(remote.updatedAt>(state.updatedAt||0))applyRemoteState(remote.state);
 else setSyncStatus('☁️ Drive Saved ✓','ok')}
 catch(e){setSyncStatus('☁️ Drive reconnect karo','err')}}
+
+/* ===== New features: PDF Vault, Social tabs, Datewise list, Spanish translator ===== */
+const PDF_FOLDERS=['RC & DL','School & College','KYC','Office Docs','Chanchal & Yoshi','Other Docs'];
+let activePdfFolder='RC & DL';
+const SOCIAL_PLATFORMS=[
+{key:'facebook',label:'Facebook',icon:'📘',base:'https://facebook.com/'},
+{key:'instagram',label:'Instagram',icon:'📸',base:'https://instagram.com/'},
+{key:'youtube',label:'YouTube',icon:'▶️',base:'https://youtube.com/@'},
+{key:'x',label:'X / Twitter',icon:'𝕏',base:'https://x.com/'},
+{key:'linkedin',label:'LinkedIn',icon:'💼',base:'https://linkedin.com/in/'},
+{key:'telegram',label:'Telegram',icon:'✈️',base:'https://t.me/'},
+{key:'whatsapp',label:'WhatsApp',icon:'💬',base:'https://wa.me/'},
+{key:'pinterest',label:'Pinterest',icon:'📌',base:'https://pinterest.com/'}];
+let activeSocial='facebook';
+function socialPlatform(){return SOCIAL_PLATFORMS.find(p=>p.key===activeSocial)||SOCIAL_PLATFORMS[0]}
+function fmtSize(b){b=Number(b||0);if(!b)return '';if(b<1024)return b+' B';if(b<1048576)return Math.round(b/1024)+' KB';return (b/1048576).toFixed(1)+' MB'}
+function pdfListHtml(){const docs=state.pdfDocs.filter(d=>d.folder===activePdfFolder);
+return docs.map(d=>`<div class="item"><span><b>📕 ${esc(d.name)}</b><br><span class="muted">${esc(d.folder)}${d.size?' · '+fmtSize(d.size):''}${d.uploadedAt?' · '+new Date(d.uploadedAt).toLocaleDateString('en-IN'):''}</span></span><span><a class="btn ghost" target="_blank" rel="noopener" href="${esc(d.link||('https://drive.google.com/file/d/'+d.driveId+'/view'))}">Kholo</a> <button class="iconbtn" data-pdf-del="${d.id}">🗑️</button></span></div>`).join('')||empty('Is folder me abhi koi PDF nahi hai. Upar se upload karo.')}
+async function ensureDriveFolder(name,parentId){
+const q=encodeURIComponent("name='"+name.replace(/'/g,"\\'")+"' and mimeType='application/vnd.google-apps.folder' and trashed=false"+(parentId?" and '"+parentId+"' in parents":''));
+const res=await driveApi('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,name)&pageSize=1');
+const data=await res.json();if(data.files&&data.files[0])return data.files[0].id;
+const meta={name:name,mimeType:'application/vnd.google-apps.folder'};if(parentId)meta.parents=[parentId];
+const cres=await driveApi('https://www.googleapis.com/drive/v3/files',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(meta)});
+const cdata=await cres.json();return cdata.id}
+async function uploadPdfToDrive(file,folderName){
+if(!driveConnected())throw new Error('Pehle Drive Connect karo');
+const root=await ensureDriveFolder('My Daily Dashboard PDFs','');
+const sub=await ensureDriveFolder(folderName,root);
+const session=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,size,webViewLink',{
+method:'POST',headers:{Authorization:'Bearer '+driveAccessToken,'Content-Type':'application/json','X-Upload-Content-Type':'application/pdf','X-Upload-Content-Length':String(file.size)},
+body:JSON.stringify({name:file.name,parents:[sub],mimeType:'application/pdf'})});
+if(!session.ok)throw new Error('Upload start nahi hua, Drive reconnect karke try karo');
+const loc=session.headers.get('Location');if(!loc)throw new Error('Upload link nahi mila');
+const up=await fetch(loc,{method:'PUT',headers:{'Content-Type':'application/pdf'},body:file});
+if(!up.ok)throw new Error('PDF upload fail ho gaya');
+return await up.json()}
+function wirePdfPanel(){
+document.querySelectorAll('[data-pdf-folder]').forEach(b=>b.onclick=()=>{activePdfFolder=b.dataset.pdfFolder;panels.pdfdocs()});
+const inp=$('pdfFile');
+if(inp)inp.onchange=async()=>{const files=[...inp.files];if(!files.length)return;
+if(!driveConnected()){toast('Pehle Drive Connect karo');openPanel('drivesync');return}
+for(const f of files){try{$('pdfStatus').textContent='Upload ho raha hai: '+f.name+' ...';
+const data=await uploadPdfToDrive(f,activePdfFolder);
+state.pdfDocs.unshift({id:uid(),driveId:data.id,name:data.name||f.name,folder:activePdfFolder,size:Number(data.size||f.size),uploadedAt:Date.now(),link:data.webViewLink||('https://drive.google.com/file/d/'+data.id+'/view')});
+save();$('pdfStatus').textContent='Upload ho gaya ✓ '+f.name}
+catch(e){$('pdfStatus').textContent='Error: '+e.message;toast(e.message)}}
+panels.pdfdocs();toast('PDF upload complete ✓')};
+const ref=$('pdfRefresh');
+if(ref)ref.onclick=async()=>{if(!driveConnected()){toast('Pehle Drive Connect karo');return}
+try{$('pdfStatus').textContent='Drive se refresh ho raha hai...';
+const root=await ensureDriveFolder('My Daily Dashboard PDFs','');
+const sub=await ensureDriveFolder(activePdfFolder,root);
+const q=encodeURIComponent("'"+sub+"' in parents and mimeType='application/pdf' and trashed=false");
+const res=await driveApi('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,name,size,webViewLink,createdTime)&pageSize=100');
+const data=await res.json();let added=0;
+(data.files||[]).forEach(f=>{if(!state.pdfDocs.some(d=>d.driveId===f.id)){state.pdfDocs.unshift({id:uid(),driveId:f.id,name:f.name,folder:activePdfFolder,size:Number(f.size||0),uploadedAt:f.createdTime?Date.parse(f.createdTime):Date.now(),link:f.webViewLink||('https://drive.google.com/file/d/'+f.id+'/view')});added++}});
+save();panels.pdfdocs();toast(added?added+' naye PDF mil gaye ✓':'Drive se refresh ho gaya, sab up to date hai ✓')}
+catch(e){toast(e.message)}};
+document.querySelectorAll('[data-pdf-del]').forEach(b=>b.onclick=async()=>{const d=state.pdfDocs.find(x=>x.id===b.dataset.pdfDel);if(!d)return;
+if(!confirm(d.name+' delete kar du? Drive se bhi delete ho jayega.'))return;
+try{if(driveConnected()&&d.driveId)await driveApi('https://www.googleapis.com/drive/v3/files/'+d.driveId,{method:'DELETE'})}catch(e){}
+state.pdfDocs=state.pdfDocs.filter(x=>x.id!==d.id);save();panels.pdfdocs();toast('PDF delete ho gaya')})}
+function socialListHtml(){const list=state.socialAccounts[activeSocial]||[];
+return list.map(a=>`<div class="item"><a href="${esc(a.url)}" target="_blank" rel="noopener"><b>${socialPlatform().icon} ${esc(a.name)}</b><br><span class="muted">${a.username?'@'+esc(a.username)+' · ':''}${esc(a.url)}</span></a><button class="iconbtn" data-social-del="${a.id}">🗑️</button></div>`).join('')||empty(socialPlatform().label+' ka koi account abhi add nahi hai. Upar se add karo.')}
+function wireSocialPanel(){
+document.querySelectorAll('[data-social-tab]').forEach(b=>b.onclick=()=>{activeSocial=b.dataset.socialTab;panels.accounts()});
+$('socialForm').onsubmit=e=>{e.preventDefault();
+const name=$('socName').value.trim();let user=$('socUser').value.trim().replace(/^@/,'');let url=$('socUrl').value.trim();
+if(url)url=normUrl(url);else if(user){const clean=activeSocial==='whatsapp'?user.replace(/[^0-9]/g,''):user;url=socialPlatform().base+clean}
+else{toast('Username ya profile link, ek to dalo');return}
+state.socialAccounts[activeSocial].unshift({id:uid(),name:name,username:user,url:url});save();panels.accounts();toast(socialPlatform().label+' account add ho gaya ✓')};
+document.querySelectorAll('[data-social-del]').forEach(b=>b.onclick=()=>{state.socialAccounts[activeSocial]=state.socialAccounts[activeSocial].filter(x=>x.id!==b.dataset.socialDel);save();panels.accounts()})}
+let dlView=new Date();dlView.setDate(1);
+window.renderDateList=function(){const box=$('dateList');if(!box)return;
+const y=dlView.getFullYear(),m=dlView.getMonth(),days=new Date(y,m+1,0).getDate();
+$('dlTitle').textContent=dlView.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+let h='';for(let d=1;d<=days;d++){const dt=new Date(y,m,d),k=iso(dt);
+h+=`<div class="calrow ${k===today()?'today':''} ${[0,6].includes(dt.getDay())?'weekend':''}"><div class="datebox"><b>${d}</b><span>${dt.toLocaleDateString('en-IN',{weekday:'short'})}${state.events.some(e=>e.date===k)?' 🔴':''}</span></div><input data-dl="${k}" value="${esc(state.calendarNotes[k]||'')}" placeholder="Note likho..."></div>`}
+box.innerHTML=h;
+box.querySelectorAll('[data-dl]').forEach(inp=>{const s=()=>{const v=inp.value.trim();if(v)state.calendarNotes[inp.dataset.dl]=v;else delete state.calendarNotes[inp.dataset.dl];save()};
+inp.onchange=s;inp.onkeydown=e=>{if(e.key==='Enter'){s();inp.blur();toast('Note save ho gaya ✓')}}});
+const t=box.querySelector('.calrow.today');if(t&&dlView.getMonth()===new Date().getMonth()&&dlView.getFullYear()===new Date().getFullYear())box.scrollTop=Math.max(0,t.offsetTop-box.offsetTop-60)};
+if($('dlPrev'))$('dlPrev').onclick=()=>{dlView.setMonth(dlView.getMonth()-1);renderDateList()};
+if($('dlNext'))$('dlNext').onclick=()=>{dlView.setMonth(dlView.getMonth()+1);renderDateList()};
+if($('dlToday'))$('dlToday').onclick=()=>{dlView=new Date();dlView.setDate(1);renderDateList()};
+if($('txnSearch'))$('txnSearch').oninput=()=>renderBudgetView();
+if($('exportCsv'))$('exportCsv').onclick=()=>{const rows=[['Date','Name','Type','Category','Amount']];
+state.expenses.filter(e=>monthOf(e)===budgetMonth).forEach(e=>rows.push([e.date||'',e.name,e.type||'expense',e.category||'',e.amount]));
+const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='budget-'+budgetMonth+'.csv';a.click();toast('CSV download ho gaya ✓')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exp-edit]');if(!b)return;
+const ex=state.expenses.find(x=>x.id===b.dataset.expEdit);if(!ex)return;
+window.editingTxnId=ex.id;$('txnName').value=ex.name;$('txnType').value=ex.type||'expense';
+if([...$('txnCat').options].some(o=>o.value===ex.category))$('txnCat').value=ex.category;
+$('txnAmt').value=ex.amount;$('txnDate').value=ex.date||today();
+$('txnName').focus();toast('Edit mode: badal ke Add dabao, update ho jayega')});
+async function translateText(text,from,to){
+const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+from+'|'+to;
+const res=await fetch(url);const data=await res.json();
+const out=data&&data.responseData&&data.responseData.translatedText;
+if(!out||/INVALID|QUERY LENGTH|MYMEMORY WARNING/i.test(out))throw new Error('Translation nahi hua, chhota sentence try karo');
+return out}
+function parseDocId(v){v=(v||'').trim();const m=v.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);return m?m[1]:v}
+async function ensureSpanishDoc(){
+if(state.settings.spanishDocId)return state.settings.spanishDocId;
+if(!driveConnected())throw new Error('Pehle Drive Connect karo');
+const res=await driveApi('https://www.googleapis.com/drive/v3/files',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({name:'Spanish Learning - My Daily Dashboard',mimeType:'application/vnd.google-apps.document'})});
+const data=await res.json();state.settings.spanishDocId=data.id;state.settings.spanishDocName='Spanish Learning - My Daily Dashboard';save(false);
+return data.id}
+async function appendSpanishToDoc(es,en){
+if(!driveConnected())throw new Error('Drive reconnect karo, fir Doc me save hoga');
+const docId=await ensureSpanishDoc();
+const gres=await driveApi('https://docs.googleapis.com/v1/documents/'+docId);
+const doc=await gres.json();
+const content=(doc.body&&doc.body.content)||[];
+const last=content[content.length-1];
+const endIndex=last&&last.endIndex?Math.max(1,last.endIndex-1):1;
+const text=(endIndex>1?'\n':'')+es+'\n'+en+'\n';
+await driveApi('https://docs.googleapis.com/v1/documents/'+docId+':batchUpdate',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({requests:[{insertText:{location:{index:endIndex},text:text}}]})});
+return docId}
+function wireSpanishPanel(){
+const pairFromTranslator=()=>{const dir=$('trDir').value,input=$('trInput').value.trim(),result=$('trResult').value.trim();
+if(!input||!result)return null;return dir==='en-es'?{spanish:result,english:input}:{spanish:input,english:result}};
+$('trForm').onsubmit=async e=>{e.preventDefault();const dir=$('trDir').value;const input=$('trInput').value.trim();if(!input)return;
+$('trResult').value='Translate ho raha hai...';
+try{const out=await translateText(input,dir==='en-es'?'en':'es',dir==='en-es'?'es':'en');
+$('trResult').value=out;
+if(state.settings.spanishAutoDoc){const pair=pairFromTranslator();
+try{await appendSpanishToDoc(pair.spanish,pair.english);$('docStatus').textContent='Doc me auto-save ho gaya ✓';toast('Translate + Doc auto-save ho gaya ✓')}
+catch(err){$('docStatus').textContent='Translate ho gaya, Doc save nahi hua: '+err.message;toast(err.message)}}}
+catch(err){$('trResult').value='';toast(err.message)}};
+$('trAddList').onclick=()=>{const pair=pairFromTranslator();if(!pair){toast('Pehle translate karo');return}
+state.spanish.unshift({id:uid(),spanish:pair.spanish,english:pair.english,practicedDate:''});save();panels.spanish();toast('List me add ho gaya ✓')};
+$('trSaveDoc').onclick=async()=>{const pair=pairFromTranslator();if(!pair){toast('Pehle translate karo');return}
+try{await appendSpanishToDoc(pair.spanish,pair.english);$('docStatus').textContent='Doc me save ho gaya ✓';toast('Doc me save ho gaya ✓')}
+catch(err){toast(err.message)}};
+$('autoDocToggle').onchange=e=>{state.settings.spanishAutoDoc=e.target.checked;save(false);toast(e.target.checked?'Auto-save to Doc ON ✓':'Auto-save to Doc OFF')};
+$('docLinkForm').onsubmit=e=>{e.preventDefault();const id=parseDocId($('docLinkInput').value);
+if(!id){toast('Doc ka link paste karo');return}
+state.settings.spanishDocId=id;state.settings.spanishDocName='Mera Spanish Doc';save(false);panels.spanish();toast('Spanish Doc connect ho gaya ✓')};
+$('spForm').onsubmit=async e=>{e.preventDefault();const es=$('spText').value.trim(),en=$('enText').value.trim();
+state.spanish.unshift({id:uid(),spanish:es,english:en,practicedDate:''});save();
+if(state.settings.spanishAutoDoc){try{await appendSpanishToDoc(es,en);toast('Add + Doc auto-save ho gaya ✓')}catch(err){toast('Add ho gaya, Doc save nahi hua: '+err.message)}}
+panels.spanish()}}
+
 setSyncStatus(driveConnected()?'☁️ Drive Checking...':(state.settings.googleClientId?'☁️ Drive connect karo':'☁️ Drive setup baki hai'),driveConnected()?'busy':'');
 driveInitialSync();
 
