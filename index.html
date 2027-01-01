@@ -529,11 +529,12 @@ function connectDrive(mode){const silent=mode==='silent';
 if(!state.settings.googleClientId){if(!silent)toast('Pehle Client ID paste karo');return}
 if(!(window.google&&google.accounts&&google.accounts.oauth2)){if(!silent)toast('Google login load ho raha hai, 2 second baad phir dabao');else setTimeout(()=>autoReconnectDrive(true),1200);return}
 const client=google.accounts.oauth2.initTokenClient({client_id:state.settings.googleClientId,login_hint:DRIVE_ACCOUNT_EMAIL,scope:'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/documents',
-callback:async resp=>{if(resp.error){setSyncStatus('☁️ Drive connect karo','err');if(silent)armDriveTapReconnect();else toast(resp.error);return}
+callback:async resp=>{clearTimeout(window.__driveSilentTimer);if(resp.error){setSyncStatus('☁️ Drive connect karo','err');if(silent)armDriveTapReconnect();else toast(resp.error);return}
 driveAccessToken=resp.access_token;driveTokenExp=Date.now()+((resp.expires_in||3600)-60)*1000;
 localStorage.setItem('driveAccessToken',driveAccessToken);localStorage.setItem('driveTokenExp',String(driveTokenExp));
 if(!silent&&mode!=='tap')toast('Drive connected ✓');scheduleTokenRefresh();await driveConnectSync()},
-error_callback:err=>{setSyncStatus('☁️ Drive connect karo','err');if(silent)armDriveTapReconnect();else if(mode!=='tap')toast('Google login cancel ya error ho gaya')}});
+error_callback:err=>{clearTimeout(window.__driveSilentTimer);setSyncStatus('☁️ Drive connect karo','err');if(silent)armDriveTapReconnect();else if(mode!=='tap')toast('Google login cancel ya error ho gaya')}});
+if(silent){clearTimeout(window.__driveSilentTimer);window.__driveSilentTimer=setTimeout(()=>{if(!driveConnected()){setSyncStatus('☁️ Drive: screen par tap karo, connect ho jayega','err');armDriveTapReconnect()}},3500)}
 client.requestAccessToken({prompt:silent?'none':''})}
 async function driveApi(url,options){const res=await fetch(url,{...(options||{}),headers:{Authorization:'Bearer '+driveAccessToken,...((options&&options.headers)||{})}});
 if(res.status===401){driveAccessToken='';driveTokenExp=0;localStorage.removeItem('driveAccessToken');localStorage.removeItem('driveTokenExp');sessionStorage.removeItem('driveAccessToken');setSyncStatus('☁️ Drive reconnect karo','err');throw new Error('Drive token expire ho gaya, Connect Drive dobara dabao')}
@@ -740,9 +741,7 @@ function armDriveTapReconnect(){if(driveTapArmed||driveConnected())return;driveT
 document.addEventListener('pointerdown',function h(){document.removeEventListener('pointerdown',h);driveTapArmed=false;
 if(!driveConnected()&&state.settings.googleClientId)connectDrive('tap')})}
 function autoReconnectDrive(force){if(driveConnected()||!state.settings.googleClientId)return;
-const now=Date.now();if(!force&&now-lastAutoDriveAttempt<20000)return;lastAutoDriveAttempt=now;
-if(!(window.google&&google.accounts&&google.accounts.oauth2)){setTimeout(()=>autoReconnectDrive(true),1200);return}
-setSyncStatus('☁️ Drive auto-connect ho raha hai...','busy');connectDrive('silent')}
+setSyncStatus('☁️ Drive: ek tap karo, connect hoga','err');armDriveTapReconnect()}
 function scheduleTokenRefresh(){clearTimeout(tokenRefreshTimer);if(!driveTokenExp)return;
 const wait=Math.max(5000,driveTokenExp-Date.now()-120000);
 tokenRefreshTimer=setTimeout(()=>{if(!driveConnected())autoReconnectDrive(true)},wait)}
@@ -755,4 +754,4 @@ driveInitialSync();
 autoReconnectDrive();scheduleTokenRefresh();
 
 renderHome();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}</script></body></html>
